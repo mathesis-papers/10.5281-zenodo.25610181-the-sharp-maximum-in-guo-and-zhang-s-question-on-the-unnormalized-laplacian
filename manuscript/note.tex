@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The sharp maximum in Guo and Zhang's question on the unnormalized Laplacian gap},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Spectral graph theory; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{The sharp maximum in Guo and Zhang's question\\on the unnormalized Laplacian gap}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Guo and Zhang's Question~2 (arXiv:2509.06247v2, \S4, p.~19)
+negatively at fixed vertex and edge counts by joining a clique to a star.
+For every projective plane of order \(q\), the largest distance from the mean
+to the unnormalized Laplacian spectrum among connected simple graphs with
+the counts of its incidence graph is \(q\). The plane gives \(\sqrt q\).
+A balanced bipartite maximizer exists exactly when \(q\ge4\).
+The upper bound follows by comparing the number of leaves with the number
+of their distinct neighbours.
+\end{abstract}
+
+\section{The question}
+
+Guo and Zhang \cite[\S4, Question~2, p.~19]{GZ} ask
+\begin{quote}
+``Are the finite projective planes the extremal graphs of the spectral gap
+from the average of eigenvalues with respect to the graph unnormalized Laplacian?''
+\end{quote}
+The question leaves the comparison class unspecified. We fix the numbers
+of vertices and edges of the plane's incidence graph. The answer is no for
+every plane if irregular graphs are allowed. Requiring regularity gives
+an affirmative answer.
+
+For a finite connected simple graph \(G\) with \(n\) vertices, \(e\) edges,
+degree matrix \(D\) and adjacency matrix \(A\), put
+\[
+ L=D-A,\qquad d=\frac{\operatorname{tr}L}{n}=\frac{2e}{n},\qquad
+ \gamma(G)=\min_{\lambda\in\sigma(L)}|\lambda-d|.
+\]
+The mean counts eigenvalues with multiplicity. Equivalently, \(\gamma(G)\)
+is the smallest singular value of \(L-dI\). Lin, Miao, Yu and Sheng
+\cite[pp.~681, 684--685]{LM} study sums of the largest singular values
+of this matrix. By their Corollary~3.6, if \(n>4\) and the smallest singular
+value is simple, it cannot come from the largest Laplacian eigenvalue.
+Here we determine how large the gap can be.
+
+\begin{theorem}\label{main}
+Let \(G\) be a finite connected simple graph of average degree \(d\ge3\).
+The distance from \(d\) to the spectrum of its degree matrix minus its
+adjacency matrix is at most \(d-1\). In case of equality, two leaves
+have a common neighbour.
+
+For integers \(d\ge3\) and \(n\ge4d-2\) with \(nd\) even, some such graph
+of average degree \(d\) on \(n\) vertices attains \(d-1\).
+For integers \(d\ge5\) and \(N\ge4d+1\), a connected simple bipartite graph
+with \(N\) vertices on each side and \(dN\) edges attains \(d-1\).
+\end{theorem}
+
+\section{Leaves at equality}
+
+The upper bound allows nonintegral \(d\). Suppose \(\gamma(G)\ge d-1\).
+Set \(p=2d-1\). By the spectral theorem
+\[
+ M=(L-I)(L-pI)=(L-dI)^2-(d-1)^2I
+\]
+is positive semidefinite. At a vertex of degree \(t\) its diagonal entry is
+\(f(t)=t^2-pt+p\), since the diagonal entry of \(L^2\) is \(t^2+t\).
+Now \(f(2)=5-2d<0\) and \(f(d+1/2)=3d-d^2-1/4<0\).
+Convexity excludes every degree in \([2,d+1/2]\). Connectedness excludes
+isolated vertices and \(d\ge3\) ensures at least one nonleaf. Thus if
+\(\ell\) vertices are leaves, summing degrees gives
+\[
+ nd>\ell+(n-\ell)(d+1/2),\qquad \ell>n/p.
+\]
+
+Choose one leaf for each distinct neighbour of a leaf. Write \(s\) for the
+number chosen and \(z\) for their indicator vector. The chosen leaves
+are pairwise nonadjacent and no two have a common neighbour. Hence
+the corresponding principal submatrix of \(M\) is the identity, since
+\(f(1)=1\) and the off-diagonal entries of \(L\) and \(L^2\) there vanish.
+Writing \(\mathbf1\) for the all-ones vector, we have \(M\mathbf1=p\mathbf1\).
+Consequently
+\[
+ 0\le(\mathbf1-pz)^{\mathsf T}M(\mathbf1-pz)
+   =pn-2p^2s+p^2s=p(n-ps).
+\]
+Thus \(s\le n/p<\ell\). Two leaves share a neighbour, so the difference
+of their coordinate vectors is an eigenvector of \(L\) at \(1\).
+It follows that \(\gamma(G)=d-1\), proving the bound and the equality condition.
+
+\section{Attaining the bound}
+
+Both constructions start with a connected graph \(H\) on \(h\) vertices
+and \(u\) disjoint stars, each with \(m\ge2\) leaves. Join each centre to at
+least one vertex of \(H\), using \(b\le h\) edges in total.
+Suppose every nonzero Laplacian eigenvalue of \(H\) is at least \(k>1\).
+We show that the resulting Laplacian has no eigenvalue in
+\[
+                 (1,\min\{k,m+1\}).
+\]
+Indeed, consider vectors \(x\) that vanish on the centres, take one common
+value \(c\) on \(H\), and have arbitrary values \(z_i\) on the leaves. Then
+\[
+ x^{\mathsf T}Lx=\sum_{vw\in E(G)}(x_v-x_w)^2
+ =bc^2+\sum_i z_i^2\le hc^2+\sum_i z_i^2=\|x\|^2 .
+\]
+By the min--max principle at least \(um+1\) eigenvalues are at most \(1\).
+Before joining, \(H\) contributes \(h-1\) eigenvalues at least \(k\), and
+each star contributes \(m+1\) as an eigenvalue by taking value \(m\)
+at the centre and \(-1\) on the leaves. Adding edges adds nonnegative squares,
+so at least \(h-1+u\) eigenvalues remain at least \(\min\{k,m+1\}\).
+The counts sum to \(h+u(m+1)\). A difference of leaf vectors in one star
+attains \(1\). Thus at mean degree \(d\) it suffices to make both \(k\)
+and \(m+1\) at least \(2d-1\).
+
+\paragraph{One star.}
+Take integers \(d\ge3\), \(n\ge4d-2\) with \(nd\) even.
+Choose the largest integer \(k\) satisfying \(k(k-3)\le n(d-2)\).
+Then
+\[
+ (2d-1)(2d-4)\le n(d-2)\le (n/2)(n/2-3),
+\]
+where both inequalities use \(n\ge4d-2\). Hence
+\(2d-1\le k\le n/2\). Take \(H=K_k\), whose Laplacian is \(kI-J\)
+with \(J\) the all-ones matrix. Use one star with \(m=n-k-1\) leaves and
+\[
+ b=1+\frac{n(d-2)-k(k-3)}2
+\]
+joining edges. The numerator is even and lies in \([0,2k-2)\) by maximality
+of \(k\), so \(1\le b\le k-1\). There are \(\binom{k}{2}+m+b=nd/2\)
+edges and \(m+1=n-k\ge k\), as required.
+
+\paragraph{Two stars.}
+For integers \(d\ge5\) and \(N\ge4d+1\), put
+\[
+ a=\left\lfloor\sqrt{(d-2)N+1}\right\rfloor,\quad
+ r=(d-2)N+1-a^2,\quad k=a+1,\quad m=N-k-1 .
+\]
+We have \(k\ge2d-1\) since \((d-2)(4d+1)+1=(2d-2)^2+d-5\).
+Also \((d-2)N+1\le(N/2-1)^2\) since \(N\ge4(d-1)\), so
+\(k\le N/2\) and \(m+1\ge k\).
+
+Take \(H=K_{k,k}\). Vectors summing to zero on each side give Laplacian
+eigenvalue \(k\) in dimension \(2k-2\), and opposite constants give \(2k\).
+Place one star centre on each side and join the centres to opposite
+vertices of \(H\), using \(b=r+2\) edges. Since \(0\le r\le2a\), we can
+split the edges as evenly as possible with between \(1\) and \(k\) at each
+centre. Each side has \(k+1+m=N\) vertices and there are
+\(k^2+2m+b=a^2+2N-1+r=dN\) edges. This proves Theorem~\ref{main}.
+
+\section{Plane incidence graphs}
+
+\begin{corollary}\label{plane}
+Let a finite projective plane have order \(q\ge2\), and put \(N=q^2+q+1\).
+Among connected simple graphs with \(2N\) vertices and \((q+1)N\) edges,
+the maximum distance from \(q+1\) to the unnormalized Laplacian spectrum
+is \(q\). The point--line incidence graph has distance \(\sqrt q\).
+A maximizer with a bipartition into two sets of size \(N\) exists if and
+only if \(q\ge4\). For \(q=3\) there is a connected simple graph with these
+counts and part sizes whose gap is \(2>\sqrt3\).
+\end{corollary}
+
+\begin{proof}
+Each point lies on \(q+1\) lines and each line contains \(q+1\) points.
+Counting the other points along lines through one point gives \(N\) points,
+and dually there are \(N\) lines. The incidence graph joins points to lines
+containing them \cite[Definition~1, p.~4]{GZ} and is connected since every
+pair of points lies on a line. Its adjacency spectrum consists of
+\(\pm(q+1),\pm\sqrt q\) by Guo and Zhang \cite[Proposition~2, p.~5]{GZ},
+who cite Godsil and Royle \cite{GR}. Subtracting the adjacency matrix from
+\((q+1)I\) gives the stated gap. Theorem~\ref{main} applies with
+\(d=q+1\) since \(2N-(4d-2)=2q(q-1)\). For \(q\ge4\) we also have
+\(N-(4d+1)=(q-4)(q+1)\ge0\).
+
+For \(q=2,3\), suppose a balanced bipartite graph attains \(d-1\).
+Use \(M,f\) from Section~2. Since \(f(2)=f(2d-3)=5-2d<0\),
+each nonleaf has degree at least \(2d-2\). If one has degree \(2d-2\),
+it has a nonleaf neighbour of degree \(t\) by connectedness and the
+presence of nonleaves on both sides. The endpoints of the edge have
+no common neighbour by bipartiteness. Thus the corresponding off-diagonal
+entry of \(M\) is \(2d-(2d-2)-t=2-t\).
+This is the two-row Gram calculation of Lin et al.\
+\cite[proof of Theorem~3.8, p.~685]{LM} applied to \(L-dI\).
+The diagonal shift by \(-(d-1)^2I\) gives \(f(2d-2)=1\) at the first
+vertex, so the principal minor of \(M\) is
+\[
+              f(t)-(2-t)^2=(5-2d)(t-1)<0,
+\]
+a contradiction. Every nonleaf therefore has degree at least \(2d-1\).
+
+Let \(x,y\) count nonleaves on the two sides. On each side the sum of
+degrees minus one per vertex is \((d-1)N\), so \(x,y\le\lfloor N/2\rfloor\).
+Both are positive since \(d>1\). Deleting all leaves removes \(2N-x-y\)
+edges, leaving \((d-2)N+x+y\le xy\). This requires
+\[
+ (d-2)N+1\le(x-1)(y-1)\le(\lfloor N/2\rfloor-1)^2 .
+\]
+For \(q=2,3\) this would give \(8\le4\) and \(27\le25\), respectively.
+
+Finally at \(q=3\) take \(k=m=6\) in the two-star construction and use two
+joins per centre. Each side has \(13\) vertices and there are \(52\) edges.
+Section~3 excludes \((1,6)\). Two untouched vertices on one side of the
+core have identical neighbours, giving eigenvalue \(6\) by subtraction.
+The distance from \(4\) is therefore \(2\).
+\end{proof}
+
+\paragraph{Regular graphs.}
+For \(d\)-regular graphs with \(d\ge3\), \(\gamma(G)\) equals the smallest absolute
+adjacency eigenvalue. Mohar and Tayfeh-Rezaie
+\cite[preprint, pp.~2--3, Theorem~1]{MT} treat the connected bipartite case,
+where symmetry gives the same absolute value for both median eigenvalues.
+For all connected \(d\)-regular graphs with \(d\ge3\), Guo and Zhang
+\cite[Theorem~1, p.~2 and Remark~1, p.~17]{GZ} give the bound
+\(\sqrt{d-1}\), with equality precisely for incidence graphs of planes of
+order \(d-1\). Thus at the plane counts the maximum rises from \(\sqrt q\)
+to \(q\) when regularity is dropped.
+
+Guo and Zhang \cite[p.~19, after Question~2]{GZ} suggest studying other
+matrices in the event of an affirmative answer. Our bipartite examples
+also answer the analogous question for the signless Laplacian.
+
+\begin{corollary}
+Let a projective plane have order \(q\ge3\), and put \(N=q^2+q+1\).
+For a graph with degree matrix \(D\) and adjacency matrix \(A\), let the
+signless Laplacian gap be the distance from the mean eigenvalue of \(D+A\)
+to its spectrum. Among connected simple bipartite graphs with \(N\) vertices
+per side and \((q+1)N\) edges, the plane's incidence graph has signless
+Laplacian gap \(\sqrt q\). A larger gap of \(2\) occurs for \(q=3\),
+and the maximum is \(q\) for \(q\ge4\).
+\end{corollary}
+
+\begin{proof}
+Conjugating \(D-A\) by the diagonal matrix with entries \(1\) on one side
+and \(-1\) on the other gives \(D+A\). Apply Corollary~\ref{plane}.
+\end{proof}
+
+\paragraph{The order-five comparison.}
+The \href{https://github.com/the-omega-institute/trureturing/blob/9b49191f0ee00d11ffdc3300359cebab84574981/D5/S3/Combinatorics/Graph/SpectralBounds/GuoZhangLaplacianGapRefutation.lean}{Lean source} proves a separate comparison.
+Its theorem \texttt{result} negates the universal extremality claim for
+connected balanced bipartite graphs of equal order and size.
+The auxiliary proofs \texttt{incidence\_gap} and \texttt{competitor\_gap}
+give \(\sqrt q\) for a plane and \(3\) for the following graph, respectively.
+Label each side of \(K_{6,6}\) from \(0\) to \(5\). On each side add \(25\) vertices numbered from
+\(0\) to \(24\), joining vertex \(i\) to opposite core vertices
+\(i,i+1,i+2\) modulo \(6\). The proof \texttt{order\_five\_comparison}
+gives the strict inequality \(3>\sqrt5\) for every plane of order five,
+with both graphs connected and both having \(31\) vertices per side and
+\(186\) edges. The proof of \texttt{result} uses the cyclic plane in which point
+\(i\) lies on line \(j\) when \(i+j\bmod 31\) belongs to
+\(\{0,1,3,8,12,18\}\). Theorem~\ref{main} and both corollaries
+have written proofs. The accompanying code checks characteristic polynomials for the
+clique examples at orders \(2\) through \(5\), the two-star examples at
+orders \(3\) through \(5\), and the two order-five graphs in the Lean comparison.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GR} C. Godsil and G. Royle, \emph{Algebraic Graph Theory},
+Graduate Texts in Mathematics 207, Springer (2001).
+\href{https://doi.org/10.1007/978-1-4613-0163-9}{doi:10.1007/978-1-4613-0163-9}.
+\bibitem{GZ} Y. Guo and D. Zhang, \emph{Finite projective planes meet spectral gaps},
+\href{https://arxiv.org/pdf/2509.06247v2}{arXiv:2509.06247v2} (2025).
+\bibitem{LM} Z. Lin, L. Miao, G. Yu and H. Sheng,
+\emph{On the Ky Fan \(k\)-norm of the \(LI\)-matrix of graphs},
+Electron. J. Linear Algebra \textbf{38} (2022), 680--696.
+\href{https://doi.org/10.13001/ela.2022.5943}{doi:10.13001/ela.2022.5943}.
+\bibitem{MT} B. Mohar and B. Tayfeh-Rezaie, \emph{Median eigenvalues of bipartite graphs},
+J. Algebraic Combin. \textbf{41} (2015), 899--909.
+\href{https://doi.org/10.1007/s10801-014-0558-x}{doi:10.1007/s10801-014-0558-x}.
+See also \href{https://arxiv.org/pdf/1312.2613v1}{arXiv:1312.2613v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "The sharp maximum in Guo and Zhang's question on the unnormalized Laplacian gap"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-12-24"
+version: "1"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/guo-zhang-2025-question-2-laplacian-gap?version=1"
+license: "CC-BY-4.0"
