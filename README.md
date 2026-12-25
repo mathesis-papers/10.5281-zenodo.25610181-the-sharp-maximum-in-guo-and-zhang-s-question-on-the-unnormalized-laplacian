@@ -5,13 +5,15 @@
 We answer Guo and Zhang's Question 2 (arXiv:2509.06247v2, §4, p. 19) negatively at fixed vertex and edge counts by joining a clique to a star. For every projective plane of order q, the largest distance from the mean to the unnormalized Laplacian spectrum among connected simple graphs with the counts of its incidence graph is q. The plane gives √q. A balanced bipartite maximizer exists exactly when q ≥ 4. The upper bound follows by comparing the number of leaves with the number of their distinct neighbours.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25610182](https://doi.org/10.5281/zenodo.25610182)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25610181](https://doi.org/10.5281/zenodo.25610181)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [guo-zhang-2025-question-2-laplacian-gap](https://mathesis-omega-research.apps.chrono-ai.fun/papers/guo-zhang-2025-question-2-laplacian-gap?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). The sharp maximum in Guo and Zhang's question on the unnormalized Laplacian gap. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/guo-zhang-2025-question-2-laplacian-gap?version=1
+Haobo Ma, Wenlin Zhang (2026). The sharp maximum in Guo and Zhang's question on the unnormalized Laplacian gap. Mathesis, version 1. https://doi.org/10.5281/zenodo.25610182
 
 ## Statement progress
 
